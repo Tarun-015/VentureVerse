@@ -1,0 +1,43 @@
+{
+  "name": "ventureverse",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:balance": "vitest run tests/unit/balance.test.ts",
+    "e2e": "playwright test",
+    "test:db": "node supabase/tests/rls.test.mjs supabase/migrations/0001_init.sql"
+  },
+  "dependencies": {
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.120.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "embedded-postgres": "^19.0.0-beta.20",
+    "pg": "^8.23.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "^7.0.2",
+    "vitest": "5.1.2"
+  },
+  "type": "module",
+  "allowScripts": {
+    "@embedded-postgres/windows-x64@19.0.0-beta.20": true
+  }
+}
