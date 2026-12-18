@@ -26,6 +26,24 @@ export function parsePublicEnv(source: Record<string, string | undefined>): Publ
   return result.data;
 }
 
+/**
+ * True when the Supabase connection settings are present and valid. Used to
+ * show a clear "not set up yet" message instead of a server error when a
+ * deployment is missing its environment variables.
+ */
+export function isAuthConfigured(source: Record<string, string | undefined> = {
+  NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
+  NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+  NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
+}): boolean {
+  try {
+    parsePublicEnv(source);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 let cached: PublicEnv | null = null;
 export function publicEnv(): PublicEnv {
   // Next.js inlines NEXT_PUBLIC_* only when referenced literally.
