@@ -13,6 +13,7 @@
     "test": "vitest run",
     "test:balance": "vitest run tests/unit/balance.test.ts",
     "e2e": "playwright test",
+    "test:smoke": "node tests/smoke/routes.mjs",
     "test:db": "node supabase/tests/rls.test.mjs supabase/migrations/0001_init.sql"
   },
   "dependencies": {

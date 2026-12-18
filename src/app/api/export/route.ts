@@ -1,8 +1,10 @@
 import { NextResponse } from 'next/server';
 import { supabaseServer } from '@/lib/supabase/server';
+import { isAuthConfigured } from '@/lib/env';
 
 /** Data export (test AUTH-05): every row the student owns, read under RLS so nothing else can leak. */
 export async function GET() {
+  if (!isAuthConfigured()) return NextResponse.json({ error: 'Not signed in' }, { status: 401 });
   const supabase = await supabaseServer();
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) return NextResponse.json({ error: 'Not signed in' }, { status: 401 });

@@ -3,7 +3,9 @@
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { supabaseServer } from '@/lib/supabase/server';
-import { publicEnv } from '@/lib/env';
+import { isAuthConfigured, publicEnv } from '@/lib/env';
+
+const NOT_SET_UP = 'Accounts are not available yet: this site has not been connected to its database. Please try again later.';
 
 const credentials = z.object({
   email: z.email('Enter a valid email address.'),
@@ -15,6 +17,7 @@ export type AuthState = { error?: string; info?: string };
 export async function signIn(_: AuthState, form: FormData): Promise<AuthState> {
   const parsed = credentials.safeParse(Object.fromEntries(form));
   if (!parsed.success) return { error: parsed.error.issues[0]?.message };
+  if (!isAuthConfigured()) return { error: NOT_SET_UP };
   const supabase = await supabaseServer();
   const { error } = await supabase.auth.signInWithPassword(parsed.data);
   // One generic message: never reveal whether the email exists (test AUTH-02).
@@ -30,6 +33,7 @@ const signupSchema = credentials.extend({
 export async function signUp(_: AuthState, form: FormData): Promise<AuthState> {
   const parsed = signupSchema.safeParse(Object.fromEntries(form));
   if (!parsed.success) return { error: parsed.error.issues[0]?.message };
+  if (!isAuthConfigured()) return { error: NOT_SET_UP };
   const supabase = await supabaseServer();
   const { error } = await supabase.auth.signUp({
     email: parsed.data.email,
@@ -44,6 +48,7 @@ export async function signUp(_: AuthState, form: FormData): Promise<AuthState> {
 }
 
 export async function signOut() {
+  if (!isAuthConfigured()) redirect('/');
   const supabase = await supabaseServer();
   await supabase.auth.signOut();
   redirect('/');
