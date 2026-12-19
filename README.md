@@ -192,3 +192,5 @@ See `docs/STATUS.md` for milestone status and `docs/DECISIONS.md` for the reason
 ## 👨‍💻 Author
 
 **Tarun Chaudhary**
+
+_Last updated: December 2026._
